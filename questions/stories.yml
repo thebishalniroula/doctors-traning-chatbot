@@ -1,0 +1,156 @@
+version: "3.1"
+
+stories:
+
+# ─────────────────────────────────────────────────────────
+# STORY 1: Full Cardiac Consultation
+# ─────────────────────────────────────────────────────────
+
+- story: full cardiac consultation
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: ask_patient_name
+    - action: utter_patient_name
+    - intent: ask_patient_age
+    - action: utter_patient_age
+    - intent: ask_chief_complaint
+    - action: utter_chief_complaint
+    - intent: ask_chest_pain
+    - action: utter_chest_pain
+    - intent: ask_chest_pain_location
+    - action: utter_chest_pain_location
+    - intent: ask_chest_pain_severity
+    - action: utter_chest_pain_severity
+    - intent: ask_chest_pain_duration
+    - action: utter_chest_pain_duration
+    - intent: ask_chest_pain_radiation
+    - action: utter_chest_pain_radiation
+    - intent: ask_chest_pain_trigger
+    - action: utter_chest_pain_trigger
+    - intent: ask_chest_pain_relief
+    - action: utter_chest_pain_relief
+    - intent: ask_breathlessness
+    - action: utter_breathlessness
+    - intent: ask_breathlessness_exertion
+    - action: utter_breathlessness_exertion
+    - intent: ask_orthopnea
+    - action: utter_orthopnea
+    - intent: ask_fatigue
+    - action: utter_fatigue
+    - intent: ask_palpitations
+    - action: utter_palpitations
+    - intent: ask_dizziness
+    - action: utter_dizziness
+    - intent: ask_swelling
+    - action: utter_swelling
+    - intent: ask_sweating
+    - action: utter_sweating
+    - intent: ask_nausea
+    - action: utter_nausea
+    - intent: goodbye
+    - action: utter_goodbye
+
+# ─────────────────────────────────────────────────────────
+# STORY 2: History Taking — Risk Factors
+# ─────────────────────────────────────────────────────────
+
+- story: risk factor history taking
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: ask_patient_name
+    - action: utter_patient_name
+    - intent: ask_occupation
+    - action: utter_occupation
+    - intent: ask_smoking
+    - action: utter_smoking
+    - intent: ask_alcohol
+    - action: utter_alcohol
+    - intent: ask_diet
+    - action: utter_diet
+    - intent: ask_exercise
+    - action: utter_exercise
+    - intent: ask_blood_pressure
+    - action: utter_blood_pressure
+    - intent: ask_cholesterol
+    - action: utter_cholesterol
+    - intent: ask_diabetes
+    - action: utter_diabetes
+    - intent: ask_family_history
+    - action: utter_family_history
+    - intent: ask_stress
+    - action: utter_stress
+    - intent: goodbye
+    - action: utter_goodbye
+
+# ─────────────────────────────────────────────────────────
+# STORY 3: Past Medical History & Medications
+# ─────────────────────────────────────────────────────────
+
+- story: past medical history and medications
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: ask_past_medical_history
+    - action: utter_past_medical_history
+    - intent: ask_previous_heart_attack
+    - action: utter_previous_heart_attack
+    - intent: ask_current_medications
+    - action: utter_current_medications
+    - intent: ask_allergies
+    - action: utter_allergies
+    - intent: ask_family_history
+    - action: utter_family_history
+    - intent: goodbye
+    - action: utter_goodbye
+
+# ─────────────────────────────────────────────────────────
+# STORY 4: Symptom Onset & Social History
+# ─────────────────────────────────────────────────────────
+
+- story: symptom onset and social history
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: ask_chief_complaint
+    - action: utter_chief_complaint
+    - intent: ask_symptom_onset
+    - action: utter_symptom_onset
+    - intent: ask_chest_pain
+    - action: utter_chest_pain
+    - intent: ask_sleep
+    - action: utter_sleep
+    - intent: ask_stress
+    - action: utter_stress
+    - intent: ask_social_history
+    - action: utter_social_history
+    - intent: goodbye
+    - action: utter_goodbye
+
+# ─────────────────────────────────────────────────────────
+# STORY 5: Short Targeted Chest Pain Consultation
+# ─────────────────────────────────────────────────────────
+
+- story: targeted chest pain consultation
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: ask_chief_complaint
+    - action: utter_chief_complaint
+    - intent: ask_chest_pain
+    - action: utter_chest_pain
+    - intent: ask_chest_pain_severity
+    - action: utter_chest_pain_severity
+    - intent: ask_chest_pain_radiation
+    - action: utter_chest_pain_radiation
+    - intent: ask_chest_pain_trigger
+    - action: utter_chest_pain_trigger
+    - intent: ask_sweating
+    - action: utter_sweating
+    - intent: ask_nausea
+    - action: utter_nausea
+    - intent: ask_breathlessness
+    - action: utter_breathlessness
+    - intent: goodbye
+    - action: utter_goodbye

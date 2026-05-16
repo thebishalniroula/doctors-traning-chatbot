@@ -1,0 +1,18 @@
+version: "3.1"
+
+rules:
+
+- rule: Say goodbye when user says bye
+  steps:
+    - intent: goodbye
+    - action: utter_goodbye
+
+- rule: Say hello when user greets
+  steps:
+    - intent: greet
+    - action: utter_greet
+
+- rule: Fallback for unrecognised input
+  steps:
+    - intent: nlu_fallback
+    - action: utter_fallback

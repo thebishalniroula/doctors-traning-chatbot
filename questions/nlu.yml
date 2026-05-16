@@ -1,0 +1,657 @@
+version: "3.1"
+
+nlu:
+
+
+# GREETINGS & GENERAL
+
+
+- intent: greet
+  examples: |
+    - Hello
+    - Hi there
+    - Good morning
+    - Good afternoon
+    - Hey
+    - Hi doctor
+    - Hello doctor
+    - Good day
+    - Hi, I am here for my appointment
+    - Hello, I was told to come see you
+
+- intent: goodbye
+  examples: |
+    - Goodbye
+    - Bye
+    - See you later
+    - Thank you, goodbye
+    - That will be all
+    - Thanks, I am done
+    - Farewell
+    - I think that covers everything
+    - Thank you doctor
+    - Okay, thanks
+
+- intent: affirm
+  examples: |
+    - Yes
+    - Yes, that is right
+    - Correct
+    - That is correct
+    - Indeed
+    - Absolutely
+    - Yes doctor
+    - That is true
+    - Yep
+    - Yes, exactly
+
+- intent: deny
+  examples: |
+    - No
+    - No, not really
+    - I do not think so
+    - Not at all
+    - No doctor
+    - Nope
+    - Definitely not
+    - Not that I know of
+    - No, never
+    - I don't think that applies to me
+
+- intent: ask_patient_name
+  examples: |
+    - What is your name?
+    - Can you tell me your name?
+    - May I ask your name?
+    - Who are you?
+    - What should I call you?
+    - Please tell me your name
+    - Can I get your full name?
+    - What is your full name?
+    - Introduce yourself please
+    - Could you state your name for me?
+
+- intent: ask_patient_age
+  examples: |
+    - How old are you?
+    - What is your age?
+    - Can you tell me your age?
+    - How many years old are you?
+    - What age are you?
+    - May I ask how old you are?
+    - Are you above 50 years old?
+    - What is your date of birth?
+    - How long have you been alive?
+    - Can you tell me when you were born?
+
+- intent: ask_patient_gender
+  examples: |
+    - What is your gender?
+    - Are you male or female?
+    - Can I ask your gender?
+    - What gender do you identify as?
+    - Are you a man or a woman?
+
+- intent: ask_occupation
+  examples: |
+    - What do you do for a living?
+    - What is your occupation?
+    - What is your job?
+    - Are you currently working?
+    - What kind of work do you do?
+    - Are you employed?
+    - What is your profession?
+    - Do you work a physically demanding job?
+    - What type of job do you have?
+    - Are you retired?
+
+
+# CHIEF COMPLAINT & REASON FOR VISIT
+
+
+- intent: ask_chief_complaint
+  examples: |
+    - What brings you in today?
+    - What seems to be the problem?
+    - How can I help you today?
+    - What is your main complaint?
+    - What is bothering you?
+    - Why have you come to see me today?
+    - What is the reason for your visit?
+    - Tell me what is wrong
+    - What has brought you to the clinic?
+    - Can you describe what is troubling you?
+    - What is your main concern today?
+    - What made you decide to come in?
+
+
+# CHEST PAIN
+
+
+- intent: ask_chest_pain
+  examples: |
+    - Do you have chest pain?
+    - Are you experiencing chest pain?
+    - Can you describe any chest discomfort?
+    - Is there any pain in your chest?
+    - Do you feel any tightness in your chest?
+    - Have you been having chest pains?
+    - Do you feel pressure in your chest?
+    - Any heaviness in your chest?
+    - Tell me about your chest pain
+    - Does your chest hurt?
+    - Are you having any chest symptoms?
+    - Do you have any discomfort in your chest area?
+    - Have you noticed any pain around your chest?
+    - Is there any squeezing feeling in your chest?
+
+- intent: ask_chest_pain_location
+  examples: |
+    - Where exactly is the chest pain?
+    - Can you point to where it hurts?
+    - Where do you feel the pain in your chest?
+    - Is the pain on the left side, right side or central?
+    - Can you show me the location of the pain?
+    - Is the pain located at the centre of your chest?
+    - Where in your chest do you feel the discomfort?
+    - Is it localised or spread across the chest?
+    - Can you describe where exactly the pain is?
+    - Which part of the chest is affected?
+
+- intent: ask_chest_pain_severity
+  examples: |
+    - How severe is the chest pain?
+    - On a scale of 1 to 10 how bad is the pain?
+    - How would you rate your chest pain?
+    - Is the pain mild, moderate or severe?
+    - How intense is the chest pain?
+    - How much pain are you in?
+    - Is the pain bearable?
+    - Would you say the pain is strong?
+    - How bad does your chest hurt?
+    - Can you rate the pain for me?
+
+- intent: ask_chest_pain_duration
+  examples: |
+    - How long does the chest pain last?
+    - How long have you had this chest pain?
+    - When did the chest pain start?
+    - Does the pain come and go or is it constant?
+    - How long does each episode last?
+    - Is this a sudden onset of pain?
+    - Has the pain been going on for long?
+    - How many days have you been experiencing this?
+    - Is the chest pain persistent?
+    - When did you first notice the chest pain?
+
+- intent: ask_chest_pain_radiation
+  examples: |
+    - Does the pain spread anywhere?
+    - Does the pain radiate to your arm?
+    - Does the pain go to your jaw?
+    - Does the pain travel to your back?
+    - Do you feel the pain in your left arm?
+    - Does the chest pain move to your shoulder?
+    - Is the pain felt anywhere else other than the chest?
+    - Does the discomfort radiate to your neck?
+    - Does the pain extend to your right arm?
+    - Do you feel any pain in your jaw or teeth?
+
+- intent: ask_chest_pain_trigger
+  examples: |
+    - What triggers the chest pain?
+    - Does anything make the pain worse?
+    - Does the pain come on with exertion?
+    - Does physical activity bring on the pain?
+    - What were you doing when the pain started?
+    - Does stress trigger the chest pain?
+    - Does the pain occur at rest or only with activity?
+    - Is the pain worse when you climb stairs?
+    - Does cold weather affect the pain?
+    - Does walking fast cause the pain?
+
+- intent: ask_chest_pain_relief
+  examples: |
+    - Does anything relieve the pain?
+    - What makes the pain better?
+    - Does rest help with the pain?
+    - Have you taken any medication for the pain?
+    - Does sitting down reduce the pain?
+    - Is the pain better when you stop exercising?
+    - Have you tried anything to relieve the pain?
+    - Does lying down help?
+    - Has anything reduced the chest pain?
+    - Does taking deep breaths help or worsen it?
+
+
+# SHORTNESS OF BREATH
+
+
+- intent: ask_breathlessness
+  examples: |
+    - Are you short of breath?
+    - Do you experience shortness of breath?
+    - Do you get breathless easily?
+    - Have you had any difficulty breathing?
+    - Do you feel out of breath often?
+    - Is breathing difficult for you?
+    - Do you get winded easily?
+    - Have you noticed any changes in your breathing?
+    - Do you struggle to catch your breath?
+    - Are you having any breathing problems?
+    - Does your breathing feel laboured?
+    - Do you feel breathless at rest?
+    - Have you been gasping for air?
+    - Is it hard to breathe when you lie down?
+
+- intent: ask_breathlessness_exertion
+  examples: |
+    - Does the breathlessness come on with exercise?
+    - Do you get breathless when you walk?
+    - Does climbing stairs make you breathless?
+    - How much activity causes breathlessness?
+    - Do you get short of breath with minimal activity?
+    - Does doing housework make you breathless?
+    - How far can you walk before becoming breathless?
+    - Do you get breathless when carrying groceries?
+    - Does any physical effort make you short of breath?
+    - Can you walk on flat ground without becoming breathless?
+
+- intent: ask_orthopnea
+  examples: |
+    - Do you get breathless when lying flat?
+    - Do you need extra pillows to sleep?
+    - Is your breathing worse when you lie down?
+    - Do you have to sit up to breathe properly?
+    - How many pillows do you sleep with?
+    - Do you wake up at night unable to breathe?
+    - Does lying on your back make breathing harder?
+    - Do you prefer sleeping in a chair?
+    - Is your breathing better when you sit upright?
+    - Do you prop yourself up to breathe easier at night?
+
+
+# FATIGUE
+
+
+- intent: ask_fatigue
+  examples: |
+    - Do you feel tired?
+    - Are you experiencing fatigue?
+    - Have you been feeling exhausted?
+    - Do you feel unusually tired?
+    - Have you noticed low energy levels?
+    - Do you feel weak or lethargic?
+    - Are you more tired than usual?
+    - Do you feel worn out easily?
+    - Has your energy level changed recently?
+    - Do you feel fatigued throughout the day?
+    - Are you finding everyday tasks tiring?
+    - Do you feel exhausted even after resting?
+    - Has fatigue been affecting your daily life?
+    - Do you feel physically drained?
+
+
+# PALPITATIONS
+
+
+- intent: ask_palpitations
+  examples: |
+    - Have you noticed any palpitations?
+    - Do you feel your heart racing?
+    - Do you feel your heart pounding?
+    - Have you experienced an irregular heartbeat?
+    - Do you feel heart flutters?
+    - Does your heart sometimes beat very fast?
+    - Do you notice your heart skipping beats?
+    - Have you had episodes of a pounding heart?
+    - Do you feel your heart beating too hard?
+    - Have you experienced a rapid heartbeat?
+    - Do you feel your heart thumping in your chest?
+    - Do you ever feel like your heart is fluttering?
+    - Have you noticed an unusual heart rhythm?
+    - Does your heart feel like it is racing at times?
+
+
+# DIZZINESS & FAINTING
+
+
+- intent: ask_dizziness
+  examples: |
+    - Do you feel dizzy?
+    - Have you experienced any dizziness?
+    - Do you feel lightheaded?
+    - Have you felt faint recently?
+    - Do you feel like you might pass out?
+    - Have you had any episodes of vertigo?
+    - Do you ever lose your balance?
+    - Have you felt unsteady on your feet?
+    - Do you feel dizzy when you stand up?
+    - Have you had any blackouts?
+    - Have you fainted before?
+    - Have you collapsed recently?
+    - Do you feel as though the room is spinning?
+    - Have you lost consciousness at any point?
+
+
+# SWELLING (OEDEMA)
+
+
+- intent: ask_swelling
+  examples: |
+    - Do you have any swelling in your legs?
+    - Have you noticed swollen ankles?
+    - Is there any puffiness in your feet?
+    - Do your legs feel swollen?
+    - Have you noticed fluid retention?
+    - Are your ankles swollen at the end of the day?
+    - Do you have oedema in your lower limbs?
+    - Have your shoes been feeling tight recently?
+    - Is there any swelling around your ankles or feet?
+    - Do you notice your socks leaving marks on your legs?
+    - Have you had any swelling in your hands?
+    - Is there pitting oedema present?
+    - Are your legs heavier than usual?
+    - Has the swelling been getting worse?
+
+
+# SWEATING & NAUSEA
+
+
+- intent: ask_sweating
+  examples: |
+    - Have you been sweating excessively?
+    - Do you have night sweats?
+    - Have you noticed cold sweats?
+    - Do you sweat without any obvious reason?
+    - Have you experienced excessive perspiration?
+    - Do you break out in a cold sweat?
+    - Have you been sweating more than usual?
+    - Do you sweat when you feel the chest pain?
+    - Are you experiencing cold and clammy sweats?
+    - Have you been waking up drenched in sweat?
+
+- intent: ask_nausea
+  examples: |
+    - Do you feel nauseous?
+    - Have you had any nausea?
+    - Do you feel sick to your stomach?
+    - Have you been vomiting?
+    - Do you feel like you might vomit?
+    - Have you had any episodes of nausea?
+    - Does the chest pain come with nausea?
+    - Have you lost your appetite?
+    - Do you feel queasy?
+    - Have you vomited recently?
+
+
+# SMOKING HISTORY
+
+
+- intent: ask_smoking
+  examples: |
+    - Do you smoke?
+    - Are you a smoker?
+    - Have you ever smoked?
+    - How long have you been smoking?
+    - How many cigarettes do you smoke per day?
+    - Are you a current or ex-smoker?
+    - Have you ever used tobacco products?
+    - Do you smoke cigarettes or cigars?
+    - How many pack years do you have?
+    - When did you start smoking?
+    - Have you tried to quit smoking?
+    - Do you use any other tobacco or nicotine products?
+    - Are you exposed to secondhand smoke?
+    - Did you quit smoking at any point?
+
+
+# ALCOHOL & DIET
+
+
+- intent: ask_alcohol
+  examples: |
+    - Do you drink alcohol?
+    - How much alcohol do you consume?
+    - How often do you drink?
+    - Do you drink regularly?
+    - What type of alcohol do you drink?
+    - How many units of alcohol per week do you drink?
+    - Have you ever had a problem with alcohol?
+    - Do you drink socially or daily?
+    - Have you been drinking more than usual lately?
+    - Do you drink wine, beer, or spirits?
+
+- intent: ask_diet
+  examples: |
+    - Can you describe your diet?
+    - What do you typically eat?
+    - Do you eat a lot of fatty foods?
+    - Is your diet high in salt?
+    - Do you eat a lot of processed foods?
+    - How much red meat do you eat?
+    - Do you eat vegetables and fruit regularly?
+    - Would you describe your diet as healthy?
+    - Do you eat a lot of fast food?
+    - How many meals do you have per day?
+
+
+# PHYSICAL ACTIVITY
+
+
+- intent: ask_exercise
+  examples: |
+    - Do you exercise regularly?
+    - How physically active are you?
+    - What type of exercise do you do?
+    - How often do you exercise?
+    - Do you lead a sedentary lifestyle?
+    - Have you been able to exercise recently?
+    - Has your exercise tolerance changed?
+    - Can you walk without getting tired?
+    - Do you do any physical activity at all?
+    - Have you stopped exercising because of your symptoms?
+
+
+# BLOOD PRESSURE & CHOLESTEROL
+
+
+- intent: ask_blood_pressure
+  examples: |
+    - Do you have high blood pressure?
+    - Have you been diagnosed with hypertension?
+    - What is your blood pressure usually like?
+    - Have you had high blood pressure before?
+    - Are you on any blood pressure medication?
+    - Have you ever been told your blood pressure is high?
+    - How long have you had hypertension?
+    - Is your blood pressure well controlled?
+    - Do you monitor your blood pressure at home?
+    - Has your blood pressure ever been dangerously high?
+
+- intent: ask_cholesterol
+  examples: |
+    - Have you had your cholesterol checked?
+    - Do you have high cholesterol?
+    - What is your cholesterol level?
+    - Have you ever been diagnosed with hypercholesterolaemia?
+    - Are you on any cholesterol-lowering medication?
+    - Have you been told your cholesterol is high?
+    - How long have you had high cholesterol?
+    - Do you take statins?
+    - Have you had a lipid panel done recently?
+    - Is your cholesterol managed with medication?
+
+
+# DIABETES
+
+
+- intent: ask_diabetes
+  examples: |
+    - Do you have diabetes?
+    - Have you been diagnosed with diabetes?
+    - Are you diabetic?
+    - What type of diabetes do you have?
+    - Are you on insulin?
+    - How long have you had diabetes?
+    - Is your blood sugar well controlled?
+    - Do you take medication for diabetes?
+    - Have you had any diabetic complications?
+    - Do you monitor your blood sugar regularly?
+
+
+# FAMILY HISTORY
+
+
+- intent: ask_family_history
+  examples: |
+    - Do you have a family history of heart disease?
+    - Has anyone in your family had a heart attack?
+    - Is there any history of heart problems in your family?
+    - Did your parents have heart disease?
+    - Do any of your siblings have heart conditions?
+    - Is heart disease common in your family?
+    - Has anyone in your immediate family had a stroke?
+    - Do you have a family history of high cholesterol?
+    - Did your father or mother have any heart problems?
+    - Is there a history of sudden cardiac death in your family?
+    - Are there any hereditary heart conditions in your family?
+    - Has any close family member had coronary artery disease?
+
+
+# PAST MEDICAL HISTORY
+
+
+- intent: ask_past_medical_history
+  examples: |
+    - Do you have any previous medical conditions?
+    - Have you had any previous illnesses?
+    - Have you ever had a heart attack before?
+    - Do you have any pre-existing conditions?
+    - Have you had any previous cardiac events?
+    - Have you ever had a stroke?
+    - Have you had any surgeries before?
+    - Have you been hospitalised before?
+    - Do you have any chronic illnesses?
+    - Have you had any serious health conditions in the past?
+    - Have you had any cardiac procedures done before?
+    - Is there anything significant in your medical history?
+
+- intent: ask_previous_heart_attack
+  examples: |
+    - Have you had a heart attack before?
+    - Have you ever suffered a myocardial infarction?
+    - Is this your first cardiac event?
+    - Have you experienced a heart attack in the past?
+    - Were you ever hospitalised for a heart attack?
+    - Have you ever had an MI?
+    - Did you have a heart attack previously?
+    - Have you had any cardiac arrest episodes?
+    - Have you had coronary artery disease before?
+    - Has your heart ever stopped before?
+
+
+# MEDICATIONS
+
+
+- intent: ask_current_medications
+  examples: |
+    - Are you currently on any medications?
+    - What medications do you take?
+    - Are you taking any prescription drugs?
+    - Do you take any tablets daily?
+    - Are you on any regular medication?
+    - What drugs are you currently taking?
+    - Do you take any over-the-counter medicines?
+    - Are you on any heart medications?
+    - Have you been prescribed any medication recently?
+    - Do you take aspirin daily?
+    - Are you on blood thinners?
+    - Do you take any supplements or herbal remedies?
+    - Are you on any antihypertensive drugs?
+    - What is the dosage of your current medication?
+
+
+# ALLERGIES
+
+
+- intent: ask_allergies
+  examples: |
+    - Do you have any allergies?
+    - Are you allergic to any medications?
+    - Have you ever had an allergic reaction?
+    - Do you have any drug allergies?
+    - Are you allergic to aspirin?
+    - Do you have any known allergies?
+    - Are you allergic to penicillin?
+    - Have you had a bad reaction to any medicine before?
+    - Do you have any food allergies?
+    - Is there anything you are allergic to that I should know about?
+
+
+# SYMPTOM ONSET & TIMELINE
+
+
+- intent: ask_symptom_onset
+  examples: |
+    - When did your symptoms start?
+    - How long have you been feeling this way?
+    - When did you first notice these symptoms?
+    - Did the symptoms start suddenly or gradually?
+    - How long ago did this begin?
+    - Has this been going on for long?
+    - When did you first experience these problems?
+    - Did anything happen around the time your symptoms started?
+    - Has this been getting worse over time?
+    - Is this the first time you have had these symptoms?
+
+
+# STRESS & MENTAL HEALTH
+
+
+- intent: ask_stress
+  examples: |
+    - Are you under a lot of stress?
+    - How are you managing stress?
+    - Has stress been a problem for you?
+    - Have you been feeling anxious or stressed lately?
+    - Is there a lot of emotional stress in your life?
+    - Do you feel overwhelmed at work or at home?
+    - Has stress triggered any of your symptoms?
+    - Have you been feeling depressed?
+    - How would you describe your mental health?
+    - Are you going through any difficult life events?
+
+
+# SLEEP
+
+
+- intent: ask_sleep
+  examples: |
+    - How is your sleep?
+    - Are you sleeping well?
+    - Do you have trouble sleeping?
+    - Are you waking up at night?
+    - Do you snore?
+    - Have you been diagnosed with sleep apnea?
+    - How many hours of sleep do you get?
+    - Do you feel rested when you wake up?
+    - Are you waking up breathless at night?
+    - Has your sleep changed recently?
+
+
+# SOCIAL HISTORY
+
+
+- intent: ask_social_history
+  examples: |
+    - Do you live alone or with family?
+    - What is your living situation?
+    - Do you have a support system at home?
+    - Are you married?
+    - Do you have children?
+    - Is someone helping you manage your health at home?
+    - What is your socioeconomic background?
+    - Do you have access to healthcare?
+    - Are you able to afford your medications?
+    - Do you have health insurance?
