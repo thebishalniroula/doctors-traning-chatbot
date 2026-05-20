@@ -7,7 +7,7 @@ from patient_generator import PatientGenerator
 from nlp_engine import NLPEngine
 
 app = Flask(__name__)
-CORS(app, resources={r"/api/*": {"origins": "*"}}, supports_credentials=True)
+CORS(app)
 
 JWT_SECRET = os.environ.get("JWT_SECRET", "cardiotrain-secret-key-change-in-prod")
 JWT_EXPIRY_HOURS = 24

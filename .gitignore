@@ -58,3 +58,6 @@ logs/
 # ----------------------
 coverage/
 .cache/
+
+AGENTS.md
+CLAUDE.md
