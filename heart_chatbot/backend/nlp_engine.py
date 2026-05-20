@@ -16,19 +16,19 @@ class NLPEngine:
 
         openings = {
             "Typical Angina": [
-                f"Good morning, Doctor. I'm {age} years old. I've been having this squeezing chest pain that comes on when I exert myself — climbing stairs, walking uphill. My wife insisted I come in.",
+                f"Good morning, Doctor. I'm {age} years old. I've been having this squeezing chest pain that comes on when I exert myself -climbing stairs, walking uphill. My wife insisted I come in.",
                 f"Hello Doctor. I'm {age}. I keep getting this tight pressure in my chest during physical activity. It goes away when I rest, but it's been happening more often lately.",
             ],
             "Atypical Angina": [
-                f"Hi Doctor, I'm {age}. I've been having some chest discomfort — more of a burning or pressure feeling. It doesn't always happen during exercise, which confused me.",
-                f"Hello. I'm {age} years old. I've had some strange chest sensations lately — not classic pain, more of an ache or tightness. Comes and goes unpredictably.",
+                f"Hi Doctor, I'm {age}. I've been having some chest discomfort -more of a burning or pressure feeling. It doesn't always happen during exercise, which confused me.",
+                f"Hello. I'm {age} years old. I've had some strange chest sensations lately -not classic pain, more of an ache or tightness. Comes and goes unpredictably.",
             ],
             "Non-anginal Pain": [
-                f"Good day Doctor. I'm {age}. I've been getting chest pain that doesn't seem linked to exercise — sometimes it's worse when I press on my chest or breathe deeply.",
+                f"Good day Doctor. I'm {age}. I've been getting chest pain that doesn't seem linked to exercise -sometimes it's worse when I press on my chest or breathe deeply.",
                 f"Hi, I'm {age}. My GP sent me here because I've had chest discomfort that comes and goes randomly. It's more of a sharp, stabbing sensation.",
             ],
             "Asymptomatic": [
-                f"Hello Doctor, I'm {age}. I came in for a general check-up — no major complaints, but I have a family history of heart problems so I want to be cautious.",
+                f"Hello Doctor, I'm {age}. I came in for a general check-up -no major complaints, but I have a family history of heart problems so I want to be cautious.",
                 f"Hi. I'm {age} years old. I feel mostly fine honestly, just a bit more tired than usual. My doctor suggested a cardiac check given my age.",
             ],
         }
@@ -58,12 +58,12 @@ class NLPEngine:
         return self._respond_fallback(patient_data, history)
 
     # ------------------------------------------------------------------ #
-    #  Matchers — ordered list, first match wins                          #
+    #  Matchers -ordered list, first match wins                          #
     # ------------------------------------------------------------------ #
 
     def _matchers(self):
         return [
-            # Chest pain — specific questions first
+            # Chest pain -specific questions first
             self._match_radiation,
             self._match_symptom_onset,
             self._match_pain_duration,
@@ -160,18 +160,18 @@ class NLPEngine:
                 ])
             elif cp == "Atypical Angina":
                 return self._pick([
-                    "Not really to my arm or jaw — it mostly stays in the centre of my chest.",
+                    "Not really to my arm or jaw -it mostly stays in the centre of my chest.",
                     "Sometimes I feel it in my upper back, but not typically in my arm or jaw.",
                 ])
             else:
                 return self._pick([
                     "No, the pain stays localised to my chest. Doesn't go to my arm or jaw.",
-                    "It doesn't spread anywhere — it's quite localised actually.",
+                    "It doesn't spread anywhere -it's quite localised actually.",
                 ])
         return None
 
     def _match_symptom_onset(self, msg, p, h):
-        """How long have you BEEN HAVING this — weeks/months, not episode length."""
+        """How long have you BEEN HAVING this -weeks/months, not episode length."""
         if self._has(msg, "how long have you been", "how long have you had",
                      "when did this start", "when did it start", "how long has this been",
                      "how long ago did", "been feeling this way", "been experiencing",
@@ -185,7 +185,7 @@ class NLPEngine:
             elif cp == "Atypical Angina":
                 return self._pick([
                     "I've been noticing it for maybe 6 weeks or so. It's been quite inconsistent which is why I waited before coming in.",
-                    "About 2 months. It comes and goes — some weeks are fine, others it happens several times.",
+                    "About 2 months. It comes and goes -some weeks are fine, others it happens several times.",
                 ])
             elif cp == "Non-anginal Pain":
                 return self._pick([
@@ -194,7 +194,7 @@ class NLPEngine:
                 ])
             else:
                 return self._pick([
-                    "No specific symptom to pinpoint really. I've just been feeling a bit off for a couple of months — more tired than usual.",
+                    "No specific symptom to pinpoint really. I've just been feeling a bit off for a couple of months -more tired than usual.",
                     "I don't have a clear onset. I've felt generally fine, just a bit more fatigued over the past few months.",
                 ])
         return None
@@ -212,11 +212,11 @@ class NLPEngine:
             elif cp == "Atypical Angina":
                 return self._pick([
                     "Each episode can last anywhere from a few minutes to half an hour. Quite unpredictable.",
-                    "Sometimes it's brief — a minute or two. Other times it lingers for 20 minutes or so.",
+                    "Sometimes it's brief -a minute or two. Other times it lingers for 20 minutes or so.",
                 ])
             else:
                 return self._pick([
-                    "It can go on for quite a while — sometimes an hour or more. It's more of a persistent ache.",
+                    "It can go on for quite a while -sometimes an hour or more. It's more of a persistent ache.",
                     "The pain can last a long time, sometimes all day as a dull background discomfort.",
                 ])
         return None
@@ -231,7 +231,7 @@ class NLPEngine:
                 "Asymptomatic":    ("2 out of 10 at most", "very mild, hardly worth mentioning"),
             }
             score, desc = scores.get(cp, ("4 out of 10", "moderate"))
-            return f"I'd say about {score} — {desc}."
+            return f"I'd say about {score} -{desc}."
         return None
 
     def _match_pain_breathing(self, msg, p, h):
@@ -239,7 +239,7 @@ class NLPEngine:
             cp = p["chest_pain_label"]
             if cp == "Non-anginal Pain":
                 return self._pick([
-                    "Yes, actually — taking a deep breath does make it worse. That's one of the things that worried me.",
+                    "Yes, actually -taking a deep breath does make it worse. That's one of the things that worried me.",
                     "It's definitely worse when I breathe deeply or when I press on my chest.",
                 ])
             else:
@@ -254,22 +254,22 @@ class NLPEngine:
             cp = p["chest_pain_label"]
             if cp == "Typical Angina":
                 return self._pick([
-                    "Physical exertion is the main trigger — stairs, walking uphill, carrying shopping. Sometimes stress too.",
+                    "Physical exertion is the main trigger -stairs, walking uphill, carrying shopping. Sometimes stress too.",
                     "It always comes on when I push myself physically. A brisk walk or climbing stairs is enough to set it off.",
                 ])
             elif cp == "Atypical Angina":
                 return self._pick([
-                    "I'm not entirely sure — it doesn't always follow exercise. Sometimes it comes on after a meal, or randomly at rest.",
+                    "I'm not entirely sure -it doesn't always follow exercise. Sometimes it comes on after a meal, or randomly at rest.",
                     "It's hard to pinpoint. Sometimes exercise, sometimes completely at rest. No clear pattern.",
                 ])
             elif cp == "Non-anginal Pain":
                 return self._pick([
-                    "It happens randomly — no clear trigger. Sometimes pressing on my chest or twisting my torso makes it flare.",
+                    "It happens randomly -no clear trigger. Sometimes pressing on my chest or twisting my torso makes it flare.",
                     "Often after eating, or if I've been anxious. Exercise doesn't seem to trigger it though.",
                 ])
             else:
                 return self._pick([
-                    "I don't really have a trigger — I get very occasional mild discomfort but nothing predictable.",
+                    "I don't really have a trigger -I get very occasional mild discomfort but nothing predictable.",
                     "Nothing specific triggers it. It's very mild and infrequent.",
                 ])
         return None
@@ -290,10 +290,10 @@ class NLPEngine:
         responses = {
             "Typical Angina": [
                 "It's a squeezing, pressure-like sensation right in the centre of my chest. Comes on during exertion and eases with rest.",
-                "A tightening feeling — like someone is squeezing my chest. Mostly with physical activity.",
+                "A tightening feeling -like someone is squeezing my chest. Mostly with physical activity.",
             ],
             "Atypical Angina": [
-                "It's more of a burning or aching sensation — not the classic crushing chest pain you read about. It doesn't always follow exertion.",
+                "It's more of a burning or aching sensation -not the classic crushing chest pain you read about. It doesn't always follow exertion.",
                 "Pressure and burning, mostly. Doesn't quite match what I expected heart pain to feel like.",
             ],
             "Non-anginal Pain": [
@@ -330,7 +330,7 @@ class NLPEngine:
         if self._has(msg, "short of breath", "breathless", "out of breath", "breathing during exercise", "puffed"):
             ea = p["exercise_angina_label"]
             if ea == "Yes":
-                return "Yes, I get quite breathless too — the chest pain and breathlessness often come together during exercise."
+                return "Yes, I get quite breathless too -the chest pain and breathlessness often come together during exercise."
             else:
                 return self._pick([
                     "A bit breathless if I really push myself, but nothing alarming. No chest pain with it.",
@@ -355,7 +355,7 @@ class NLPEngine:
             ea = p["exercise_angina_label"]
             cp = p["chest_pain_label"]
             if cp == "Typical Angina":
-                return "Yes, it relieves quite quickly — usually within 2 to 3 minutes of stopping and resting."
+                return "Yes, it relieves quite quickly -usually within 2 to 3 minutes of stopping and resting."
             elif ea == "Yes":
                 return "It does ease off when I rest, but it can take 5 to 10 minutes to fully settle."
             else:
@@ -370,7 +370,7 @@ class NLPEngine:
         if self._has(msg, "monitor at home", "check at home", "own machine", "own monitor", "home blood pressure"):
             bp = p["resting_bp_s"]
             if bp > 140:
-                return f"Yes, I have a monitor at home. My readings are typically around {bp} systolic — I know it's high."
+                return f"Yes, I have a monitor at home. My readings are typically around {bp} systolic -I know it's high."
             else:
                 return f"I do monitor it occasionally. It's usually around {bp} systolic which I'm told is acceptable."
         return None
@@ -391,7 +391,7 @@ class NLPEngine:
         if self._has(msg, "headache", "lightheaded", "light headed", "light-headed"):
             bp = p["resting_bp_s"]
             if bp > 140:
-                return "Yes, I do get headaches — especially in the morning. And occasionally lightheaded standing up quickly."
+                return "Yes, I do get headaches -especially in the morning. And occasionally lightheaded standing up quickly."
             else:
                 return "No, not really. The occasional headache but nothing I'd link to blood pressure."
         return None
@@ -412,11 +412,11 @@ class NLPEngine:
         if self._has(msg, "blood pressure", "systolic", "hypertension", "mmhg"):
             bp = p["resting_bp_s"]
             if bp > 140:
-                return f"My blood pressure has been running high — around {bp} systolic. I'm aware it needs better control."
+                return f"My blood pressure has been running high -around {bp} systolic. I'm aware it needs better control."
             elif bp > 120:
-                return f"It's been borderline elevated — around {bp} systolic. I've been watching my salt intake."
+                return f"It's been borderline elevated -around {bp} systolic. I've been watching my salt intake."
             else:
-                return f"It's been fairly normal — around {bp} systolic last time I checked."
+                return f"It's been fairly normal -around {bp} systolic last time I checked."
         return None
 
     # ================================================================== #
@@ -432,9 +432,9 @@ class NLPEngine:
                     "I was prescribed atorvastatin a few weeks ago but haven't collected it from the pharmacy yet.",
                 ])
             elif chol > 200:
-                return "Not yet — my GP said we'd try diet and lifestyle first and retest in 3 months."
+                return "Not yet -my GP said we'd try diet and lifestyle first and retest in 3 months."
             else:
-                return "No medication needed — my levels have been within normal range."
+                return "No medication needed -my levels have been within normal range."
         return None
 
     def _match_cholesterol_diet(self, msg, p, h):
@@ -442,11 +442,11 @@ class NLPEngine:
             chol = p["cholesterol"]
             if chol > 200:
                 return self._pick([
-                    "I've been trying to cut back on saturated fat — less red meat, more fish. Though I'm not always consistent.",
-                    "I've made some changes — less fried food, more vegetables. Hard to keep it up though.",
+                    "I've been trying to cut back on saturated fat -less red meat, more fish. Though I'm not always consistent.",
+                    "I've made some changes -less fried food, more vegetables. Hard to keep it up though.",
                 ])
             else:
-                return "I try to eat reasonably well — not perfect, but I watch my fat intake and eat plenty of vegetables."
+                return "I try to eat reasonably well -not perfect, but I watch my fat intake and eat plenty of vegetables."
         return None
 
     def _match_cholesterol_hdl_ldl(self, msg, p, h):
@@ -461,7 +461,7 @@ class NLPEngine:
         if self._has(msg, "last cholesterol", "when was your cholesterol", "recently checked cholesterol", "last lipid"):
             chol = p["cholesterol"]
             if chol == 0:
-                return "It's been quite a while — probably over a year. I know I should have it checked."
+                return "It's been quite a while -probably over a year. I know I should have it checked."
             else:
                 return f"About 3 or 4 months ago. The reading was {chol} mg/dl."
         return None
@@ -470,13 +470,13 @@ class NLPEngine:
         if self._has(msg, "cholesterol", "lipid"):
             chol = p["cholesterol"]
             if chol == 0:
-                return "I haven't had my cholesterol measured recently — it's been a while."
+                return "I haven't had my cholesterol measured recently -it's been a while."
             elif chol > 240:
                 return f"My cholesterol was {chol} mg/dl a few months ago. My GP said it was quite high."
             elif chol > 200:
-                return f"Borderline high — around {chol} mg/dl. I've been trying to adjust my diet."
+                return f"Borderline high -around {chol} mg/dl. I've been trying to adjust my diet."
             else:
-                return f"Within normal range — around {chol} mg/dl from my last test."
+                return f"Within normal range -around {chol} mg/dl from my last test."
         return None
 
     # ================================================================== #
@@ -489,7 +489,7 @@ class NLPEngine:
             if fbs == "True (> 120 mg/dl)":
                 return self._pick([
                     "Not formally diagnosed, but my fasting levels are borderline. My GP is monitoring me for prediabetes.",
-                    "I've been told I'm prediabetic — my fasting blood sugar is consistently above 120.",
+                    "I've been told I'm prediabetic -my fasting blood sugar is consistently above 120.",
                 ])
             else:
                 return "No, I've not been diagnosed with diabetes. My blood sugar has been normal."
@@ -500,7 +500,7 @@ class NLPEngine:
             fbs = p["fasting_blood_sugar_label"]
             if fbs == "True (> 120 mg/dl)":
                 return self._pick([
-                    "Not yet — my doctor said we'd try lifestyle changes first before starting metformin.",
+                    "Not yet -my doctor said we'd try lifestyle changes first before starting metformin.",
                     "I was just started on a low dose of metformin last month.",
                 ])
             else:
@@ -513,7 +513,7 @@ class NLPEngine:
             if fbs == "True (> 120 mg/dl)":
                 return "Yes, I check it at home about twice a week. It's consistently been above 120."
             else:
-                return "Not regularly — I get it checked at annual blood tests and it's always been normal."
+                return "Not regularly -I get it checked at annual blood tests and it's always been normal."
         return None
 
     def _match_blood_sugar_diet(self, msg, p, h):
@@ -522,16 +522,16 @@ class NLPEngine:
             if fbs == "True (> 120 mg/dl)":
                 return "I've been trying to cut down on white bread and sugary drinks. It's a work in progress."
             else:
-                return "I don't follow any specific diet for blood sugar — it's been normal so I haven't needed to."
+                return "I don't follow any specific diet for blood sugar -it's been normal so I haven't needed to."
         return None
 
     def _match_broad_blood_sugar(self, msg, p, h):
         if self._has(msg, "blood sugar", "glucose", "diabetes", "fasting", "sugar level"):
             fbs = p["fasting_blood_sugar_label"]
             if fbs == "True (> 120 mg/dl)":
-                return "My fasting blood sugar has been elevated — above 120 mg/dl. I'm being monitored for prediabetes."
+                return "My fasting blood sugar has been elevated -above 120 mg/dl. I'm being monitored for prediabetes."
             else:
-                return "My fasting blood sugar is normal — below 120 mg/dl. No concerns raised by my doctor."
+                return "My fasting blood sugar is normal -below 120 mg/dl. No concerns raised by my doctor."
         return None
 
     # ================================================================== #
@@ -543,7 +543,7 @@ class NLPEngine:
             ea = p["exercise_angina_label"]
             if ea == "Yes":
                 return self._pick([
-                    "Yes, I get a racing sensation during exertion — alongside the chest pain. It's quite unpleasant.",
+                    "Yes, I get a racing sensation during exertion -alongside the chest pain. It's quite unpleasant.",
                     "My heart does pound quite hard when the chest pain comes on during exercise.",
                 ])
             else:
@@ -573,7 +573,7 @@ class NLPEngine:
             if ecg != "Normal":
                 return self._pick([
                     "The doctor who did my ECG mentioned something about my rhythm but didn't fully explain it to me.",
-                    "Occasionally I feel like my heart pauses or skips — it's very brief but unsettling.",
+                    "Occasionally I feel like my heart pauses or skips -it's very brief but unsettling.",
                 ])
             else:
                 return "Not that I've noticed. My previous ECG was apparently normal."
@@ -593,7 +593,7 @@ class NLPEngine:
         if self._has(msg, "when was your last ecg", "when did you have an ecg", "last heart tracing", "last ecg done"):
             return self._pick([
                 "About 6 months ago at my last GP appointment.",
-                "A year ago I think — when I first mentioned the chest symptoms.",
+                "A year ago I think -when I first mentioned the chest symptoms.",
             ])
         return None
 
@@ -601,16 +601,16 @@ class NLPEngine:
         if self._has(msg, "cardiologist", "referred to a specialist", "sent to a specialist", "specialist after ecg"):
             ecg = p["resting_ecg_label"]
             if ecg != "Normal":
-                return "My GP mentioned referring me after the ECG result but I've been waiting — which is partly why I'm here."
+                return "My GP mentioned referring me after the ECG result but I've been waiting -which is partly why I'm here."
             else:
-                return "No referral — the ECG was normal so my GP just said to monitor things."
+                return "No referral -the ECG was normal so my GP just said to monitor things."
         return None
 
     def _match_echocardiogram(self, msg, p, h):
         if self._has(msg, "echocardiogram", "echo", "ultrasound of the heart", "heart scan", "cardiac ultrasound"):
             return self._pick([
                 "No, I haven't had an echocardiogram. Would that be useful in my case?",
-                "Not yet. I wasn't aware that was an option — my GP just did the standard ECG.",
+                "Not yet. I wasn't aware that was an option -my GP just did the standard ECG.",
             ])
         return None
 
@@ -618,7 +618,7 @@ class NLPEngine:
         if self._has(msg, "explain the ecg", "what did they say about", "what did the ecg mean", "ecg result mean", "told you about your ecg"):
             ecg = p["resting_ecg_label"]
             if ecg == "Normal":
-                return "They said it was normal — nothing to worry about. That was reassuring at the time."
+                return "They said it was normal -nothing to worry about. That was reassuring at the time."
             elif ecg == "Abnormality in ST-T wave":
                 return "The doctor mentioned some ST-T wave changes but didn't explain what that meant. I've been meaning to ask."
             else:
@@ -630,7 +630,7 @@ class NLPEngine:
             ecg = p["resting_ecg_label"]
             responses = {
                 "Normal": "I had an ECG about a year ago and they said it was normal.",
-                "Abnormality in ST-T wave": "My ECG showed some ST-T wave changes — the doctor flagged it but didn't explain fully.",
+                "Abnormality in ST-T wave": "My ECG showed some ST-T wave changes -the doctor flagged it but didn't explain fully.",
                 "Left ventricular hypertrophy": "I was told my ECG showed left ventricular changes. I was put on a monitoring plan.",
             }
             return responses.get(ecg, "I've had ECGs done but I'm not entirely sure of the results.")
@@ -652,14 +652,14 @@ class NLPEngine:
         if self._has(msg, "sibling", "brother", "sister", "other family member", "any of your siblings"):
             return self._pick([
                 "My older brother had some kind of heart rhythm problem diagnosed last year.",
-                "No siblings with heart disease — just my father on the paternal side.",
+                "No siblings with heart disease -just my father on the paternal side.",
             ])
         return None
 
     def _match_family_diabetes(self, msg, p, h):
         if self._has(msg, "diabetes in the family", "family history of diabetes", "family diabetes", "diabetes also run"):
             return self._pick([
-                "Yes, my mother has type 2 diabetes — picked up in her 60s.",
+                "Yes, my mother has type 2 diabetes -picked up in her 60s.",
                 "Not as far as I know. Heart disease runs in the family but not diabetes specifically.",
             ])
         return None
@@ -668,7 +668,7 @@ class NLPEngine:
         if self._has(msg, "genetic", "cardiovascular risk assessment", "inherited risk", "hereditary risk", "genetic test"):
             return self._pick([
                 "I haven't had a formal genetic risk assessment. My GP just noted the family history.",
-                "No — is that something you'd recommend given my family background?",
+                "No -is that something you'd recommend given my family background?",
             ])
         return None
 
@@ -690,14 +690,14 @@ class NLPEngine:
             return self._pick([
                 "The amlodipine gave me some ankle swelling at first, but it settled down.",
                 "No major issues. I've tolerated everything well so far.",
-                "The statin made my muscles ache a bit — my GP halved the dose and it's better now.",
+                "The statin made my muscles ache a bit -my GP halved the dose and it's better now.",
             ])
         return None
 
     def _match_aspirin_blood_thinners(self, msg, p, h):
         if self._has(msg, "aspirin", "blood thinner", "anticoagulant", "warfarin", "clopidogrel", "rivaroxaban", "do you take aspirin"):
             return self._pick([
-                "I take low-dose aspirin daily — my GP started me on it a couple of years ago.",
+                "I take low-dose aspirin daily -my GP started me on it a couple of years ago.",
                 "No, I'm not on aspirin or blood thinners at the moment.",
             ])
         return None
@@ -707,14 +707,14 @@ class NLPEngine:
             return self._pick([
                 "I take vitamin D and fish oil. I read they might help with heart health.",
                 "Just a multivitamin. Nothing specific for my heart.",
-                "No supplements — I try to get everything from my diet.",
+                "No supplements -I try to get everything from my diet.",
             ])
         return None
 
     def _match_medication_adherence(self, msg, p, h):
         if self._has(msg, "miss doses", "forget to take", "take it every day", "consistent with medication", "do you ever miss"):
             return self._pick([
-                "I try to be consistent but I'll be honest — I miss doses occasionally, maybe once or twice a week.",
+                "I try to be consistent but I'll be honest -I miss doses occasionally, maybe once or twice a week.",
                 "Pretty good actually. I keep my tablets by my toothbrush so I remember.",
             ])
         return None
@@ -736,14 +736,14 @@ class NLPEngine:
         if self._has(msg, "how many cigarettes", "how much did you smoke", "cigarettes per day", "packets per day", "pack a day"):
             return self._pick([
                 "About 15 a day when I was smoking. A pack could last me a day and a half.",
-                "I was a light smoker — 5 or 6 cigarettes a day at most.",
+                "I was a light smoker -5 or 6 cigarettes a day at most.",
             ])
         return None
 
     def _match_smoking_cessation(self, msg, p, h):
         if self._has(msg, "how long ago did you quit", "when did you stop smoking", "nicotine replacement", "patches", "quit smoking"):
             return self._pick([
-                "I quit 5 years ago. Used nicotine patches for the first month — really helped.",
+                "I quit 5 years ago. Used nicotine patches for the first month -really helped.",
                 "I gave up 8 years ago cold turkey. Hardest thing I've ever done.",
                 "I've tried to quit twice. Currently I'm down to a few a week but haven't fully stopped.",
             ])
@@ -752,8 +752,8 @@ class NLPEngine:
     def _match_alcohol(self, msg, p, h):
         if self._has(msg, "alcohol", "drink alcohol", "wine", "beer", "units of alcohol", "drinking"):
             return self._pick([
-                "I drink socially — maybe a glass of wine a few times a week. Nothing excessive.",
-                "I don't drink much — the occasional beer at the weekend.",
+                "I drink socially -maybe a glass of wine a few times a week. Nothing excessive.",
+                "I don't drink much -the occasional beer at the weekend.",
                 "I've cut back on alcohol recently. Maybe 5 or 6 units a week.",
             ])
         return None
@@ -766,7 +766,7 @@ class NLPEngine:
             else:
                 return self._pick([
                     "I walk about 30 minutes most days. I try to stay active but I'm not a gym person.",
-                    "Fairly active — I cycle at weekends and walk to work when the weather allows.",
+                    "Fairly active -I cycle at weekends and walk to work when the weather allows.",
                 ])
         return None
 
@@ -775,7 +775,7 @@ class NLPEngine:
             return self._pick([
                 "I smoked for about 15 years but quit 5 years ago.",
                 "I've never smoked. Never saw the appeal.",
-                "I'm an occasional social smoker — a few cigarettes a week at most.",
+                "I'm an occasional social smoker -a few cigarettes a week at most.",
             ])
         return None
 
@@ -795,7 +795,7 @@ class NLPEngine:
         if self._has(msg, "dizzy", "dizziness", "lightheaded", "light-headed", "vertigo", "spinning", "feeling faint"):
             bp = p["resting_bp_s"]
             if bp > 140:
-                return "Yes, I get lightheaded sometimes — especially when I stand up quickly. I suspect it's the blood pressure."
+                return "Yes, I get lightheaded sometimes -especially when I stand up quickly. I suspect it's the blood pressure."
             else:
                 return "Occasionally lightheaded but nothing severe. Usually if I haven't eaten properly."
         return None
@@ -854,7 +854,7 @@ class NLPEngine:
             "Could you explain what you mean by that? I want to make sure I'm giving you the right information.",
             "I'm not entirely sure I understand the question, Doctor. Could you rephrase it?",
             f"I'm {p['age']} years old and I've been experiencing these symptoms for a few weeks. Is there something specific you'd like to know?",
-            "I'll do my best to answer — could you be a little more specific?",
+            "I'll do my best to answer -could you be a little more specific?",
         ])
 
     # ================================================================== #
@@ -911,7 +911,7 @@ class NLPEngine:
     def _respond_wrong_diagnosis(self):
         return self._pick([
             "I see... I'm not sure I fully understand. Could you explain what you found and why you came to that conclusion?",
-            "Okay Doctor, if you're certain. But my symptoms have been quite significant — are you confident in that assessment?",
+            "Okay Doctor, if you're certain. But my symptoms have been quite significant -are you confident in that assessment?",
             "I'll trust your judgement, Doctor. Though some of what I've described seems worrying to me. What makes you sure?",
         ])
 

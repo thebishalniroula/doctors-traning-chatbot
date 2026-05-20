@@ -54,8 +54,8 @@ def build_diagnosis_explanation(patient_data, actual, confidence):
     Returns a structured explanation dict:
       - verdict_label: short label like "Stable CAD (likely)" or "Low Cardiac Risk"
       - reason_summary: 1-sentence plain English
-      - risk_factors: list of {label, value, flag} — the KEY clinical findings
-      - protective_factors: list of {label, value} — things in the patient's favour
+      - risk_factors: list of {label, value, flag} -the KEY clinical findings
+      - protective_factors: list of {label, value} -things in the patient's favour
       - recommendation: what the doctor should do next
     """
     p = patient_data
@@ -68,32 +68,32 @@ def build_diagnosis_explanation(patient_data, actual, confidence):
     if cp_num == 4:
         risk_factors.append({"label": "Chest Pain Type", "value": "Asymptomatic (silent ischaemia risk)", "flag": "high"})
     elif cp_num == 1:
-        risk_factors.append({"label": "Chest Pain Type", "value": "Typical Angina — classic cardiac pattern", "flag": "high"})
+        risk_factors.append({"label": "Chest Pain Type", "value": "Typical Angina -classic cardiac pattern", "flag": "high"})
     elif cp_num == 2:
-        risk_factors.append({"label": "Chest Pain Type", "value": "Atypical Angina — possible cardiac origin", "flag": "medium"})
+        risk_factors.append({"label": "Chest Pain Type", "value": "Atypical Angina -possible cardiac origin", "flag": "medium"})
     else:
-        protective_factors.append({"label": "Chest Pain Type", "value": "Non-anginal — less likely cardiac"})
+        protective_factors.append({"label": "Chest Pain Type", "value": "Non-anginal -less likely cardiac"})
 
     #  ST slope (highest importance: 0.19) 
     slope = p["st_slope_label"]
     slope_num = p["st_slope"]
     if slope_num == 2:
-        risk_factors.append({"label": "ST Slope", "value": "Flat — strongly associated with ischaemia", "flag": "high"})
+        risk_factors.append({"label": "ST Slope", "value": "Flat -strongly associated with ischaemia", "flag": "high"})
     elif slope_num == 3:
-        risk_factors.append({"label": "ST Slope", "value": "Downsloping — high-risk ECG pattern", "flag": "high"})
+        risk_factors.append({"label": "ST Slope", "value": "Downsloping -high-risk ECG pattern", "flag": "high"})
     elif slope_num == 1:
-        protective_factors.append({"label": "ST Slope", "value": "Upsloping — generally favourable"})
+        protective_factors.append({"label": "ST Slope", "value": "Upsloping -generally favourable"})
     else:
         protective_factors.append({"label": "ST Slope", "value": "Normal slope"})
 
     #  Oldpeak / ST depression (importance: 0.12) 
     oldpeak = p["oldpeak"]
     if oldpeak >= 2.0:
-        risk_factors.append({"label": "ST Depression (Oldpeak)", "value": f"{oldpeak} mm — significant exercise-induced depression", "flag": "high"})
+        risk_factors.append({"label": "ST Depression (Oldpeak)", "value": f"{oldpeak} mm -significant exercise-induced depression", "flag": "high"})
     elif oldpeak >= 1.0:
-        risk_factors.append({"label": "ST Depression (Oldpeak)", "value": f"{oldpeak} mm — mild ST depression", "flag": "medium"})
+        risk_factors.append({"label": "ST Depression (Oldpeak)", "value": f"{oldpeak} mm -mild ST depression", "flag": "medium"})
     else:
-        protective_factors.append({"label": "ST Depression (Oldpeak)", "value": f"{oldpeak} mm — minimal"})
+        protective_factors.append({"label": "ST Depression (Oldpeak)", "value": f"{oldpeak} mm -minimal"})
 
     #  Max heart rate (importance: 0.12) 
     hr = p["max_heart_rate"]
@@ -101,66 +101,66 @@ def build_diagnosis_explanation(patient_data, actual, confidence):
     predicted_max = 220 - age
     hr_pct = round((hr / predicted_max) * 100)
     if hr < 0.65 * predicted_max:
-        risk_factors.append({"label": "Max Heart Rate", "value": f"{hr} bpm ({hr_pct}% of predicted max) — low exercise capacity", "flag": "high"})
+        risk_factors.append({"label": "Max Heart Rate", "value": f"{hr} bpm ({hr_pct}% of predicted max) -low exercise capacity", "flag": "high"})
     elif hr < 0.80 * predicted_max:
-        risk_factors.append({"label": "Max Heart Rate", "value": f"{hr} bpm ({hr_pct}% of predicted max) — reduced", "flag": "medium"})
+        risk_factors.append({"label": "Max Heart Rate", "value": f"{hr} bpm ({hr_pct}% of predicted max) -reduced", "flag": "medium"})
     else:
-        protective_factors.append({"label": "Max Heart Rate", "value": f"{hr} bpm ({hr_pct}% of predicted max) — adequate"})
+        protective_factors.append({"label": "Max Heart Rate", "value": f"{hr} bpm ({hr_pct}% of predicted max) -adequate"})
 
     #  Cholesterol (importance: 0.11) 
     chol = p["cholesterol"]
     if chol > 240:
-        risk_factors.append({"label": "Cholesterol", "value": f"{chol} mg/dl — high (borderline high >200, high >240)", "flag": "high"})
+        risk_factors.append({"label": "Cholesterol", "value": f"{chol} mg/dl -high (borderline high >200, high >240)", "flag": "high"})
     elif chol > 200:
-        risk_factors.append({"label": "Cholesterol", "value": f"{chol} mg/dl — borderline high", "flag": "medium"})
+        risk_factors.append({"label": "Cholesterol", "value": f"{chol} mg/dl -borderline high", "flag": "medium"})
     elif chol == 0:
-        risk_factors.append({"label": "Cholesterol", "value": "Not measured — unknown risk factor", "flag": "medium"})
+        risk_factors.append({"label": "Cholesterol", "value": "Not measured -unknown risk factor", "flag": "medium"})
     else:
-        protective_factors.append({"label": "Cholesterol", "value": f"{chol} mg/dl — within normal range"})
+        protective_factors.append({"label": "Cholesterol", "value": f"{chol} mg/dl -within normal range"})
 
     #  Age (importance: 0.10) 
     if age >= 60:
-        risk_factors.append({"label": "Age", "value": f"{age} years — elevated cardiovascular risk", "flag": "medium"})
+        risk_factors.append({"label": "Age", "value": f"{age} years -elevated cardiovascular risk", "flag": "medium"})
     elif age >= 50:
-        risk_factors.append({"label": "Age", "value": f"{age} years — moderate age-related risk", "flag": "low"})
+        risk_factors.append({"label": "Age", "value": f"{age} years -moderate age-related risk", "flag": "low"})
     else:
-        protective_factors.append({"label": "Age", "value": f"{age} years — younger age is protective"})
+        protective_factors.append({"label": "Age", "value": f"{age} years -younger age is protective"})
 
     #  Resting BP (importance: 0.08) 
     bp = p["resting_bp_s"]
     if bp >= 160:
-        risk_factors.append({"label": "Resting BP", "value": f"{bp} mmHg — Stage 2 hypertension", "flag": "high"})
+        risk_factors.append({"label": "Resting BP", "value": f"{bp} mmHg -Stage 2 hypertension", "flag": "high"})
     elif bp >= 140:
-        risk_factors.append({"label": "Resting BP", "value": f"{bp} mmHg — Stage 1 hypertension", "flag": "medium"})
+        risk_factors.append({"label": "Resting BP", "value": f"{bp} mmHg -Stage 1 hypertension", "flag": "medium"})
     else:
-        protective_factors.append({"label": "Resting BP", "value": f"{bp} mmHg — normal"})
+        protective_factors.append({"label": "Resting BP", "value": f"{bp} mmHg -normal"})
 
     #  Exercise angina (importance: 0.07) 
     if p["exercise_angina_label"] == "Yes":
-        risk_factors.append({"label": "Exercise-induced Angina", "value": "Present — key indicator of obstructive CAD", "flag": "high"})
+        risk_factors.append({"label": "Exercise-induced Angina", "value": "Present -key indicator of obstructive CAD", "flag": "high"})
     else:
-        protective_factors.append({"label": "Exercise-induced Angina", "value": "Absent — less likely obstructive CAD"})
+        protective_factors.append({"label": "Exercise-induced Angina", "value": "Absent -less likely obstructive CAD"})
 
     #  Resting ECG (importance: 0.03) 
     ecg = p["resting_ecg_label"]
     if ecg == "Left ventricular hypertrophy":
-        risk_factors.append({"label": "Resting ECG", "value": "Left ventricular hypertrophy — chronic pressure overload", "flag": "medium"})
+        risk_factors.append({"label": "Resting ECG", "value": "Left ventricular hypertrophy -chronic pressure overload", "flag": "medium"})
     elif ecg == "Abnormality in ST-T wave":
-        risk_factors.append({"label": "Resting ECG", "value": "ST-T wave abnormality — possible ischaemia", "flag": "medium"})
+        risk_factors.append({"label": "Resting ECG", "value": "ST-T wave abnormality -possible ischaemia", "flag": "medium"})
     else:
         protective_factors.append({"label": "Resting ECG", "value": "Normal"})
 
     #  Fasting blood sugar 
     if p["fasting_blood_sugar_label"] == "True (> 120 mg/dl)":
-        risk_factors.append({"label": "Fasting Blood Sugar", "value": "> 120 mg/dl — elevated, possible diabetes", "flag": "medium"})
+        risk_factors.append({"label": "Fasting Blood Sugar", "value": "> 120 mg/dl -elevated, possible diabetes", "flag": "medium"})
     else:
         protective_factors.append({"label": "Fasting Blood Sugar", "value": "Normal (< 120 mg/dl)"})
 
     #  Sex 
     if p["sex_label"] == "Male":
-        risk_factors.append({"label": "Sex", "value": "Male — higher baseline cardiovascular risk", "flag": "low"})
+        risk_factors.append({"label": "Sex", "value": "Male -higher baseline cardiovascular risk", "flag": "low"})
     else:
-        protective_factors.append({"label": "Sex", "value": "Female — relatively lower pre-menopausal risk"})
+        protective_factors.append({"label": "Sex", "value": "Female -relatively lower pre-menopausal risk"})
 
     #  Verdict label & summary 
     high_risks = [r for r in risk_factors if r["flag"] == "high"]
@@ -168,10 +168,10 @@ def build_diagnosis_explanation(patient_data, actual, confidence):
 
     if actual == "Heart Disease":
         if n_high >= 4:
-            verdict_label = "Obstructive CAD — High Probability"
+            verdict_label = "Obstructive CAD -High Probability"
             disease_type = "Coronary Artery Disease (CAD)"
         elif n_high >= 2:
-            verdict_label = "Stable CAD — Moderate-High Probability"
+            verdict_label = "Stable CAD -Moderate-High Probability"
             disease_type = "Coronary Artery Disease (CAD)"
         else:
             verdict_label = "Possible Cardiac Ischaemia"
@@ -188,7 +188,7 @@ def build_diagnosis_explanation(patient_data, actual, confidence):
         )
     else:
         if len(protective_factors) >= 4:
-            verdict_label = "Low Cardiac Risk — Normal"
+            verdict_label = "Low Cardiac Risk -Normal"
         else:
             verdict_label = "No Significant CAD Detected"
         disease_type = "No Heart Disease"
