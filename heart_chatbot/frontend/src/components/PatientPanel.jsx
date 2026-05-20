@@ -22,7 +22,7 @@ export default function PatientPanel({ patientData }) {
           <ClipboardIcon size={15} color="#94a3b8" />
           Patient Clinical Data
         </span>
-        <span className="panel-note">Reference only — visible to trainer</span>
+        <span className="panel-note">Reference only -visible to trainer</span>
       </div>
       <div className="patient-panel-grid">
         {fields.map((f, i) => (

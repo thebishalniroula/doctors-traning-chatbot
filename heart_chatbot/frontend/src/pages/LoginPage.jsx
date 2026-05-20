@@ -32,7 +32,7 @@ export default function LoginPage({ onSwitchToRegister }) {
         <form onSubmit={handleSubmit} className="auth-form">
           <div className="form-group">
             <label>Email address</label>
-            <input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="dr.smith@hospital.com" required autoFocus />
+            <input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="dr.supriya@hospital.com" required autoFocus />
           </div>
           <div className="form-group">
             <label>Password</label>

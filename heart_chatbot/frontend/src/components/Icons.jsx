@@ -1,6 +1,6 @@
 import React from "react";
 
-// ── Avatar circles ─────────────────────────────────────────────────────────
+//  Avatar circles 
 
 export function PatientAvatar({ size = 36 }) {
   return (
@@ -25,7 +25,7 @@ export function DoctorAvatar({ size = 36 }) {
   );
 }
 
-// ── App / brand icons ──────────────────────────────────────────────────────
+//  App / brand icons 
 
 export function HeartIcon({ size = 32, color = "#f43f5e" }) {
   return (
@@ -38,7 +38,7 @@ export function HeartIcon({ size = 32, color = "#f43f5e" }) {
   );
 }
 
-// ── Status icons ───────────────────────────────────────────────────────────
+//  Status icons 
 
 export function CheckIcon({ size = 20 }) {
   return (

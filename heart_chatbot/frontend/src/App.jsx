@@ -80,7 +80,7 @@ function WelcomeScreen({ onNewSession, loading, doctor }) {
     <div className="welcome-screen">
       <div className="welcome-icon"><HeartIcon size={56} color="#f43f5e" /></div>
       <h1>Welcome back, {firstName}</h1>
-      <p className="welcome-subtitle">CardioTrain AI — Doctor Training Platform</p>
+      <p className="welcome-subtitle">CardioTrain AI -Doctor Training Platform</p>
       <p className="welcome-desc">
         Practice clinical conversations with AI-simulated heart patients.
         Each session uses a Random Forest model trained on real cardiology data.

@@ -62,7 +62,7 @@ function SuggestedQuestions({questions,onSelect}){
     <div className="suggestions-wrapper">
       <div className="suggestions-label">
         <BulbIcon size={15} color="#4a90d9"/>
-        <span>Suggested questions — click to use</span>
+        <span>Suggested questions -click to use</span>
       </div>
       <div className="suggestions-grid">
         {questions.map((q,i)=>(
