@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from "react";
 
 const AuthContext = createContext(null);
 
-const API = "http://localhost:5000/api";
+const API = import.meta.env.API || "http://localhost:5000/api";
 
 export function AuthProvider({ children }) {
   const [doctor, setDoctor] = useState(null);
@@ -77,7 +77,9 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ doctor, token, loading, login, register, logout, authFetch }}>
+    <AuthContext.Provider
+      value={{ doctor, token, loading, login, register, logout, authFetch }}
+    >
       {children}
     </AuthContext.Provider>
   );
