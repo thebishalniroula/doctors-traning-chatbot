@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "./utils/AuthContext";
+import LandingPage from "./pages/LandingPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import Sidebar from "./components/Sidebar";
@@ -8,12 +10,15 @@ import { HeartIcon, StethoscopeIcon, ChatBubbleIcon, ChartIcon, FolderIcon } fro
 import "./App.css";
 
 export default function App() {
-  return <AuthProvider><AppInner /></AuthProvider>;
+  return (
+    <AuthProvider>
+      <AppRoutes />
+    </AuthProvider>
+  );
 }
 
-function AppInner() {
-  const { doctor, loading } = useAuth();
-  const [authView, setAuthView] = useState("login");
+function AppRoutes() {
+  const { loading } = useAuth();
   if (loading) {
     return (
       <div className="splash">
@@ -22,12 +27,27 @@ function AppInner() {
       </div>
     );
   }
-  if (!doctor) {
-    return authView === "login"
-      ? <LoginPage onSwitchToRegister={() => setAuthView("register")} />
-      : <RegisterPage onSwitchToLogin={() => setAuthView("login")} />;
-  }
-  return <MainApp />;
+  return (
+    <Routes>
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/login" element={<PublicRoute><LoginPage /></PublicRoute>} />
+      <Route path="/register" element={<PublicRoute><RegisterPage /></PublicRoute>} />
+      <Route path="/app" element={<PrivateRoute><MainApp /></PrivateRoute>} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}
+
+function PublicRoute({ children }) {
+  const { doctor } = useAuth();
+  if (doctor) return <Navigate to="/app" replace />;
+  return children;
+}
+
+function PrivateRoute({ children }) {
+  const { doctor } = useAuth();
+  if (!doctor) return <Navigate to="/login" replace />;
+  return children;
 }
 
 function MainApp() {
@@ -80,7 +100,7 @@ function WelcomeScreen({ onNewSession, loading, doctor }) {
     <div className="welcome-screen">
       <div className="welcome-icon"><HeartIcon size={56} color="#f43f5e" /></div>
       <h1>Welcome back, {firstName}</h1>
-      <p className="welcome-subtitle">CardioTrain AI -Doctor Training Platform</p>
+      <p className="welcome-subtitle">CardioTrain AI — Doctor Training Platform</p>
       <p className="welcome-desc">
         Practice clinical conversations with AI-simulated heart patients.
         Each session uses a Random Forest model trained on real cardiology data.
