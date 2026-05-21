@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 from functools import wraps
 from patient_generator import PatientGenerator
 from nlp_engine import NLPEngine
+import os
 
 app = Flask(__name__)
 CORS(app, resources={r"/api/*": {"origins": "*"}}, supports_credentials=True)
@@ -435,6 +436,8 @@ def get_suggestions(session_id):
     return jsonify({"suggestions": suggestions})
 
 
+port = int(os.environ.get('PORT', 8000))
+
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(debug=True, port=port)
 
