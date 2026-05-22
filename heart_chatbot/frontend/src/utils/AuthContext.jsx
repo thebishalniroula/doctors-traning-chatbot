@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from "react";
 
 const AuthContext = createContext(null);
 
-const API = import.meta.env.API || "http://localhost:5000/api";
+const API = import.meta.env.VITE_API || "http://localhost:5000";
 
 export function AuthProvider({ children }) {
   const [doctor, setDoctor] = useState(null);
