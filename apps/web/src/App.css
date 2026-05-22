@@ -1056,9 +1056,11 @@ body {
 .diagnosis-result-card {
   margin: 0 20px 12px;
   border-radius: 14px;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
   border: 1px solid;
   flex-shrink: 0;
+  max-height: 45vh;
 }
 .diagnosis-result-card.correct  { border-color: rgba(34,197,94,0.35);  background: rgba(34,197,94,0.05); }
 .diagnosis-result-card.incorrect { border-color: rgba(239,68,68,0.35); background: rgba(239,68,68,0.05); }
@@ -1472,7 +1474,16 @@ body {
 .pp-card-btn:hover:not(:disabled) { background: rgba(59,130,246,0.15); border-color: rgba(59,130,246,0.35); }
 .pp-card-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-.pp-create-form { max-width: 680px; display: flex; flex-direction: column; gap: 16px; }
+.pp-create-form {
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  padding: 24px;
+}
 
 /* ─── Metrics Page ──────────────────────────────────────────────── */
 .metrics-page {
