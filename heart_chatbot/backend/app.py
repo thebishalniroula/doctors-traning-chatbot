@@ -298,6 +298,56 @@ def login():
 def me():
     return jsonify({"id": request.doctor_id, "name": request.doctor_name, "email": request.doctor_email})
 
+@app.route("/api/auth/update", methods=["PUT"])
+@require_auth
+def update_profile():
+    data = request.json or {}
+    name = (data.get("name") or "").strip()
+    email = (data.get("email") or "").strip().lower()
+    current_password = data.get("current_password") or ""
+    new_password = data.get("new_password") or ""
+
+    if not name or not email:
+        return jsonify({"error": "Name and email are required"}), 400
+    if "@" not in email:
+        return jsonify({"error": "Invalid email address"}), 400
+
+    conn = get_db()
+    try:
+        doctor = conn.execute("SELECT * FROM doctors WHERE id=?", (request.doctor_id,)).fetchone()
+        if not doctor:
+            return jsonify({"error": "Doctor not found"}), 404
+
+        email_changed = email != doctor["email"]
+        password_changed = bool(new_password)
+
+        if (email_changed or password_changed):
+            if not current_password:
+                return jsonify({"error": "Current password is required"}), 400
+            if not bcrypt.checkpw(current_password.encode(), doctor["password_hash"].encode()):
+                return jsonify({"error": "Current password is incorrect"}), 401
+
+        if password_changed and len(new_password) < 6:
+            return jsonify({"error": "New password must be at least 6 characters"}), 400
+
+        pw_hash = doctor["password_hash"]
+        if password_changed:
+            pw_hash = bcrypt.hashpw(new_password.encode(), bcrypt.gensalt()).decode()
+
+        try:
+            conn.execute(
+                "UPDATE doctors SET name=?, email=?, password_hash=? WHERE id=?",
+                (name, email, pw_hash, request.doctor_id)
+            )
+            conn.commit()
+        except sqlite3.IntegrityError:
+            return jsonify({"error": "An account with this email already exists"}), 409
+
+        new_token = create_token(request.doctor_id, email, name)
+        return jsonify({"doctor": {"id": request.doctor_id, "name": name, "email": email}, "token": new_token})
+    finally:
+        conn.close()
+
 @app.route("/api/sessions", methods=["GET"])
 @require_auth
 def list_sessions():

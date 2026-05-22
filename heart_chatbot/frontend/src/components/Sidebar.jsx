@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import {
   HeartIcon, PlusIcon, LogoutIcon, DoctorAvatar,
-  HistoryIcon, UsersIcon, MetricsIcon, ChevronDownIcon,
+  HistoryIcon, UsersIcon, MetricsIcon, ChevronDownIcon, SettingsIcon,
 } from "./Icons";
 
 function groupSessionsByDate(sessions) {
@@ -80,6 +80,13 @@ export default function Sidebar({
         >
           <MetricsIcon size={15} color="currentColor" />
           <span>Metrics</span>
+        </button>
+        <button
+          className={"ls-nav-item" + (activeView === "settings" ? " active" : "")}
+          onClick={() => onSetView("settings")}
+        >
+          <SettingsIcon size={15} color="currentColor" />
+          <span>Settings</span>
         </button>
       </nav>
 

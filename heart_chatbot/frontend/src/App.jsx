@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "./utils/AuthContext";
+import { ThemeProvider } from "./utils/ThemeContext";
 import LandingPage from "./pages/LandingPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
@@ -10,14 +11,17 @@ import PatientPanel from "./components/PatientPanel";
 import MetricsPage from "./pages/MetricsPage";
 import HistoryPage from "./pages/HistoryPage";
 import PatientsPage from "./pages/PatientsPage";
+import SettingsPage from "./pages/SettingsPage";
 import { HeartIcon, PlusIcon, UsersIcon } from "./components/Icons";
 import "./App.css";
 
 export default function App() {
   return (
-    <AuthProvider>
-      <AppRoutes />
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 
@@ -81,7 +85,7 @@ function MainApp() {
   const [activeSession, setActiveSession] = useState(null);
   const [activePatientData, setActivePatientData] = useState(null);
   const [newSessionLoading, setNewSessionLoading] = useState(false);
-  // null | "metrics" | "history" | "patients"
+  // null | "metrics" | "history" | "patients" | "settings"
   const [activeView, setActiveView] = useState(null);
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -143,6 +147,8 @@ function MainApp() {
           <HistoryPage sessions={sessions} onSelectSession={handleSelectSession} />
         ) : activeView === "patients" ? (
           <PatientsPage onStartSession={startNewSession} loading={newSessionLoading} />
+        ) : activeView === "settings" ? (
+          <SettingsPage />
         ) : activeSession ? (
           <>
             <ChatWindow
