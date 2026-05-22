@@ -5,7 +5,7 @@ import { SunIcon, MoonIcon } from "../components/Icons";
 
 export default function SettingsPage() {
   const { doctor, updateDoctor } = useAuth();
-  const { theme, setTheme } = useTheme();
+  const { theme, toggleTheme } = useTheme();
 
   const [name, setName] = useState(doctor.name || "");
   const [email, setEmail] = useState(doctor.email || "");
