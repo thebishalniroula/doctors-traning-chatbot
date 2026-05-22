@@ -47,7 +47,7 @@ export default function Sidebar({
       <div className="ls-header">
         <div className="ls-logo">
           <HeartIcon size={18} color="#f43f5e" />
-          <span className="ls-logo-text">CardioTrain</span>
+          <span className="ls-logo-text">CardioTrain AI</span>
         </div>
         <button
           className="ls-new-btn"

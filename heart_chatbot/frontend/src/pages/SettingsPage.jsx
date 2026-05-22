@@ -66,42 +66,20 @@ export default function SettingsPage() {
         {/* ── Theme Section ── */}
         <div className="settings-section">
           <div className="settings-section-title">Appearance</div>
-          <div className="settings-theme-row">
+          <div className="settings-theme-switch-row">
+            <SunIcon size={15} color="var(--text-dim)" />
             <button
-              className={"settings-theme-btn" + (theme === "light" ? " active" : "")}
-              onClick={() => setTheme("light")}
+              className={"settings-theme-switch" + (theme === "dark" ? " on" : "")}
+              onClick={toggleTheme}
               type="button"
+              aria-label="Toggle dark mode"
             >
-              <div className="settings-theme-preview settings-theme-preview--light">
-                <div className="stp-bar" />
-                <div className="stp-content">
-                  <div className="stp-line stp-line--dark" />
-                  <div className="stp-line stp-line--dark stp-line--short" />
-                </div>
-              </div>
-              <div className="settings-theme-label">
-                <SunIcon size={13} color="currentColor" />
-                Light
-              </div>
+              <span className="settings-theme-switch-thumb" />
             </button>
-
-            <button
-              className={"settings-theme-btn" + (theme === "dark" ? " active" : "")}
-              onClick={() => setTheme("dark")}
-              type="button"
-            >
-              <div className="settings-theme-preview settings-theme-preview--dark">
-                <div className="stp-bar" />
-                <div className="stp-content">
-                  <div className="stp-line stp-line--light" />
-                  <div className="stp-line stp-line--light stp-line--short" />
-                </div>
-              </div>
-              <div className="settings-theme-label">
-                <MoonIcon size={13} color="currentColor" />
-                Dark
-              </div>
-            </button>
+            <MoonIcon size={15} color="var(--text-dim)" />
+            <span className="settings-theme-switch-label">
+              {theme === "dark" ? "Dark mode" : "Light mode"}
+            </span>
           </div>
         </div>
 

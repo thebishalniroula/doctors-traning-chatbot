@@ -31,7 +31,7 @@ export default function RegisterPage() {
   return (
     <div className="auth-page">
       <div className="auth-card">
-        <Link to="/" className="auth-logo" style={{ textDecoration: "none" }}>
+        <Link to="/" className="auth-logo">
           <HeartIcon size={44} color="#f43f5e" />
           <h1>CardioTrain AI</h1>
           <p>Doctor Training Platform</p>

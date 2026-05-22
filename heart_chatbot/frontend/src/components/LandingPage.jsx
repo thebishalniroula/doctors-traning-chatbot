@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { HeartIcon } from "./Icons";
 
 function HeartECG() {
   return (
@@ -26,12 +27,7 @@ export default function LandingPage() {
       <nav className="landing-nav">
         <div className="landing-nav-inner">
           <div className="landing-logo">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"
-                fill="#f43f5e"
-              />
-            </svg>
+            <HeartIcon size={26} color="#f43f5e" />
             <span>CardioTrain AI</span>
           </div>
           <div className="landing-nav-links">
@@ -305,9 +301,7 @@ export default function LandingPage() {
       {/* CTA */}
       <section className="cta-section">
         <div className="cta-inner">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="#f43f5e">
-            <path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
-          </svg>
+          <HeartIcon size={48} color="#f43f5e" />
           <h2>Ready to sharpen your diagnostic skills?</h2>
           <p>
             Join doctors already using CardioTrain AI to practice real-world
@@ -324,9 +318,7 @@ export default function LandingPage() {
       <footer className="landing-footer">
         <div className="footer-inner">
           <div className="landing-logo">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="#f43f5e">
-              <path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
-            </svg>
+            <HeartIcon size={20} color="#f43f5e" />
             <span>CardioTrain AI</span>
           </div>
           <p className="footer-copy">
