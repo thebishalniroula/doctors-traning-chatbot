@@ -61,6 +61,24 @@ export function AuthProvider({ children }) {
     setDoctor(null);
   }
 
+  async function updateDoctor(name, email, currentPassword, newPassword) {
+    const body = { name, email };
+    if (currentPassword) body.current_password = currentPassword;
+    if (newPassword) body.new_password = newPassword;
+    const res = await authFetch("/auth/update", {
+      method: "PUT",
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Update failed");
+    setDoctor(data.doctor);
+    if (data.token) {
+      localStorage.setItem("ct_token", data.token);
+      setToken(data.token);
+    }
+    return data.doctor;
+  }
+
   // Authenticated fetch wrapper
   async function authFetch(url, options = {}) {
     const headers = {
@@ -78,7 +96,7 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider
-      value={{ doctor, token, loading, login, register, logout, authFetch }}
+      value={{ doctor, token, loading, login, register, logout, authFetch, updateDoctor }}
     >
       {children}
     </AuthContext.Provider>

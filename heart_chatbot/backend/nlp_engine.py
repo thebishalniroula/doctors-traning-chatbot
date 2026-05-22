@@ -13,26 +13,28 @@ class NLPEngine:
     def generate_patient_opening(self, patient_data):
         age = patient_data["age"]
         cp  = patient_data["chest_pain_label"]
+        name = patient_data.get("name", "")
+        intro = f"My name is {name}, I'm {age} years old" if name else f"I'm {age} years old"
 
         openings = {
             "Typical Angina": [
-                f"Good morning, Doctor. I'm {age} years old. I've been having this squeezing chest pain that comes on when I exert myself -climbing stairs, walking uphill. My wife insisted I come in.",
-                f"Hello Doctor. I'm {age}. I keep getting this tight pressure in my chest during physical activity. It goes away when I rest, but it's been happening more often lately.",
+                f"Good morning, Doctor. {intro}. I've been having this squeezing chest pain that comes on when I exert myself -climbing stairs, walking uphill. My wife insisted I come in.",
+                f"Hello Doctor. {intro}. I keep getting this tight pressure in my chest during physical activity. It goes away when I rest, but it's been happening more often lately.",
             ],
             "Atypical Angina": [
-                f"Hi Doctor, I'm {age}. I've been having some chest discomfort -more of a burning or pressure feeling. It doesn't always happen during exercise, which confused me.",
-                f"Hello. I'm {age} years old. I've had some strange chest sensations lately -not classic pain, more of an ache or tightness. Comes and goes unpredictably.",
+                f"Hi Doctor, {intro}. I've been having some chest discomfort -more of a burning or pressure feeling. It doesn't always happen during exercise, which confused me.",
+                f"Hello. {intro}. I've had some strange chest sensations lately -not classic pain, more of an ache or tightness. Comes and goes unpredictably.",
             ],
             "Non-anginal Pain": [
-                f"Good day Doctor. I'm {age}. I've been getting chest pain that doesn't seem linked to exercise -sometimes it's worse when I press on my chest or breathe deeply.",
-                f"Hi, I'm {age}. My GP sent me here because I've had chest discomfort that comes and goes randomly. It's more of a sharp, stabbing sensation.",
+                f"Good day Doctor. {intro}. I've been getting chest pain that doesn't seem linked to exercise -sometimes it's worse when I press on my chest or breathe deeply.",
+                f"Hi, {intro}. My GP sent me here because I've had chest discomfort that comes and goes randomly. It's more of a sharp, stabbing sensation.",
             ],
             "Asymptomatic": [
-                f"Hello Doctor, I'm {age}. I came in for a general check-up -no major complaints, but I have a family history of heart problems so I want to be cautious.",
-                f"Hi. I'm {age} years old. I feel mostly fine honestly, just a bit more tired than usual. My doctor suggested a cardiac check given my age.",
+                f"Hello Doctor, {intro}. I came in for a general check-up -no major complaints, but I have a family history of heart problems so I want to be cautious.",
+                f"Hi. {intro}. I feel mostly fine honestly, just a bit more tired than usual. My doctor suggested a cardiac check given my age.",
             ],
         }
-        return random.choice(openings.get(cp, [f"Hello Doctor. I'm {age} years old. I've been having some symptoms I'd like to discuss."]))
+        return random.choice(openings.get(cp, [f"Hello Doctor. {intro}. I've been having some symptoms I'd like to discuss."]))
 
     # ------------------------------------------------------------------ #
     #  Main response dispatcher                                            #
