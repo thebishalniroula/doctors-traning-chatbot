@@ -1,5 +1,22 @@
 import random
-import json
+
+MALE_FIRST = [
+    "James", "Oliver", "William", "Henry", "George", "Arthur", "Charlie",
+    "Liam", "Noah", "Ethan", "Michael", "Robert", "Thomas", "David", "Richard",
+    "Samuel", "Daniel", "Joseph", "Benjamin", "Alexander"
+]
+FEMALE_FIRST = [
+    "Emma", "Olivia", "Sophia", "Isabella", "Mia", "Charlotte", "Amelia",
+    "Harper", "Evelyn", "Abigail", "Grace", "Hannah", "Emily", "Sarah",
+    "Elizabeth", "Victoria", "Eleanor", "Catherine", "Margaret", "Dorothy"
+]
+LAST_NAMES = [
+    "Smith", "Johnson", "Williams", "Brown", "Jones", "Garcia", "Miller",
+    "Davis", "Wilson", "Taylor", "Anderson", "Thomas", "Jackson", "White",
+    "Harris", "Martin", "Thompson", "Patel", "Chen", "Wong", "Kim",
+    "O'Brien", "Murphy", "Walsh", "Kennedy"
+]
+
 
 class PatientGenerator:
     def __init__(self, metadata):
@@ -7,11 +24,15 @@ class PatientGenerator:
 
     def generate_patient(self):
         sex = random.choice([0, 1])
+        first = random.choice(MALE_FIRST if sex == 1 else FEMALE_FIRST)
+        last = random.choice(LAST_NAMES)
+        name = f"{first} {last}"
+
         age = random.randint(30, 77)
         chest_pain_type = random.choice([1, 2, 3, 4])
         resting_bp_s = random.randint(94, 200)
         cholesterol = random.choice([0] * 2 + list(range(100, 400)))
-        fasting_blood_sugar = random.choice([0, 0, 0, 1])  # weighted
+        fasting_blood_sugar = random.choice([0, 0, 0, 1])
         resting_ecg = random.choice([0, 1, 2])
         max_heart_rate = random.randint(71, 202)
         exercise_angina = random.choice([0, 1])
@@ -19,6 +40,7 @@ class PatientGenerator:
         st_slope = random.choice([0, 1, 2, 3])
 
         return {
+            "name": name,
             "age": age,
             "sex": sex,
             "sex_label": self.metadata["sex"][str(sex)],

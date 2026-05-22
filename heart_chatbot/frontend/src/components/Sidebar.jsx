@@ -1,62 +1,145 @@
-import React from "react";
-import { HeartIcon, PlusIcon, LogoutIcon, PatientAvatar, DoctorAvatar } from "./Icons";
+import React, { useState } from "react";
+import {
+  HeartIcon, PlusIcon, LogoutIcon, DoctorAvatar,
+  HistoryIcon, UsersIcon, MetricsIcon, ChevronDownIcon,
+} from "./Icons";
 
-export default function Sidebar({ sessions, activeSession, onSelectSession, onNewSession, loading, doctor, onLogout }) {
+function groupSessionsByDate(sessions) {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const yesterday = new Date(today); yesterday.setDate(yesterday.getDate() - 1);
+  const lastWeek = new Date(today); lastWeek.setDate(lastWeek.getDate() - 7);
+  const groups = { today: [], yesterday: [], lastWeek: [], older: [] };
+  sessions.forEach((s) => {
+    const d = new Date(s.created_at);
+    const day = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    if (day >= today) groups.today.push(s);
+    else if (day >= yesterday) groups.yesterday.push(s);
+    else if (day >= lastWeek) groups.lastWeek.push(s);
+    else groups.older.push(s);
+  });
+  return groups;
+}
+
+export { groupSessionsByDate };
+
+export default function Sidebar({
+  sessions,
+  activeSession,
+  onSelectSession,
+  onNewSession,
+  loading,
+  doctor,
+  onLogout,
+  activeView,
+  onSetView,
+}) {
+  const [recentOpen, setRecentOpen] = useState(true);
+
+  const recent5 = sessions.slice(0, 5);
+
+  function handleSessionClick(id) {
+    onSelectSession(id);
+  }
+
   return (
-    <div className="sidebar">
-      <div className="sidebar-header">
-        <div className="logo">
-          <HeartIcon size={26} color="#f43f5e" />
-          <span className="logo-text">CardioTrain</span>
+    <aside className="left-sidebar">
+      <div className="ls-header">
+        <div className="ls-logo">
+          <HeartIcon size={18} color="#f43f5e" />
+          <span className="ls-logo-text">CardioTrain</span>
         </div>
-        <button className="btn-new-session" onClick={onNewSession} disabled={loading}>
-          <PlusIcon size={14} color="#60a5fa" />
-          {loading ? "Wait…" : "New Patient"}
+        <button
+          className="ls-new-btn"
+          onClick={() => { onSetView(null); onNewSession(); }}
+          disabled={loading}
+          title="New random patient"
+        >
+          <PlusIcon size={14} color="#6b7280" />
         </button>
       </div>
 
-      <div className="sidebar-doctor-card">
-        <DoctorAvatar size={38} />
-        <div className="doctor-info">
-          <div className="doctor-name">{doctor.name}</div>
-          <div className="doctor-email">{doctor.email}</div>
-        </div>
-        <button className="btn-logout" onClick={onLogout} title="Sign out">
-          <LogoutIcon size={17} color="#64748b" />
+      <nav className="ls-nav">
+        <button
+          className={"ls-nav-item" + (activeView === "patients" ? " active" : "")}
+          onClick={() => onSetView("patients")}
+        >
+          <UsersIcon size={15} color="currentColor" />
+          <span>Patients</span>
         </button>
-      </div>
+        <button
+          className={"ls-nav-item" + (activeView === "history" ? " active" : "")}
+          onClick={() => onSetView("history")}
+        >
+          <HistoryIcon size={15} color="currentColor" />
+          <span>History</span>
+        </button>
+        <button
+          className={"ls-nav-item" + (activeView === "metrics" ? " active" : "")}
+          onClick={() => onSetView("metrics")}
+        >
+          <MetricsIcon size={15} color="currentColor" />
+          <span>Metrics</span>
+        </button>
+      </nav>
 
-      <div className="sidebar-section-label">
-        Consultations <span className="sessions-count">{sessions.length}</span>
-      </div>
+      <div className="ls-divider" />
 
-      <div className="sessions-list">
-        {sessions.length === 0 && (
-          <div className="no-sessions">No consultations yet. Start one above.</div>
-        )}
-        {sessions.map((s) => (
-          <div
-            key={s.id}
-            className={"session-item " + (activeSession === s.id ? "active" : "")}
-            onClick={() => onSelectSession(s.id)}
-          >
-            <PatientAvatar size={30} />
-            <div className="session-item-info">
-              <div className="session-item-title">{s.title}</div>
-              <div className="session-item-meta">
-                {new Date(s.created_at).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" })}
-              </div>
-              {s.diagnosis && (
-                <div className={"session-badge " + (s.diagnosis === "Heart Disease" ? "badge-disease" : "badge-normal")}>
-                  {s.diagnosis}
-                </div>
-              )}
-            </div>
+      <div className="ls-recent">
+        <button
+          className="ls-recent-header"
+          onClick={() => setRecentOpen((o) => !o)}
+        >
+          <span>Recent Sessions</span>
+          <span className={"ls-chevron" + (recentOpen ? " open" : "")}>
+            <ChevronDownIcon size={13} color="currentColor" />
+          </span>
+        </button>
+
+        {recentOpen && (
+          <div className="ls-recent-list">
+            {sessions.length === 0 ? (
+              <div className="ls-recent-empty">No sessions yet.</div>
+            ) : (
+              <>
+                {recent5.map((s) => (
+                  <button
+                    key={s.id}
+                    className={"ls-recent-item" + (activeSession === s.id && !activeView ? " active" : "")}
+                    onClick={() => handleSessionClick(s.id)}
+                  >
+                    <div className="ls-ri-title">{s.title || "Patient"}</div>
+                    <div className="ls-ri-meta">
+                      <span>{new Date(s.created_at).toLocaleDateString("en-AU", { day: "numeric", month: "short" })}</span>
+                      {s.diagnosis && (
+                        <span className={"ls-ri-badge " + (s.diagnosis === "Heart Disease" ? "badge-disease" : "badge-normal")}>
+                          {s.diagnosis === "Heart Disease" ? "HD" : "OK"}
+                        </span>
+                      )}
+                    </div>
+                  </button>
+                ))}
+                {sessions.length > 5 && (
+                  <button className="ls-see-more" onClick={() => onSetView("history")}>
+                    See all {sessions.length} sessions →
+                  </button>
+                )}
+              </>
+            )}
           </div>
-        ))}
+        )}
       </div>
 
-      <div className="sidebar-footer">Powered by Random Forest · Kaggle Heart Dataset</div>
-    </div>
+      <div className="ls-footer">
+        <DoctorAvatar size={28} />
+        <div className="ls-doctor">
+          <div className="ls-doctor-name">{doctor.name}</div>
+          <div className="ls-doctor-email">{doctor.email}</div>
+        </div>
+        <button className="ls-logout" onClick={onLogout} title="Sign out">
+          <LogoutIcon size={15} color="#4a5568" />
+        </button>
+      </div>
+    </aside>
   );
 }
