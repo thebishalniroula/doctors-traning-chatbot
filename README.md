@@ -31,15 +31,7 @@ git clone <your-repo-url>
 cd doctors-training-chatbot
 ```
 
-## 3. Install Frontend Dependencies
-
-```bash
-cd apps/frontend
-npm install
-cd ../..
-```
-
-## 4. Setup Backend (Flask)
+## 3. Setup virtual environement for backend (pthon/flask)
 
 ```bash
 cd apps/backend
@@ -50,14 +42,23 @@ python3 -m venv venv
 # Activate it
 source venv/bin/activate   # Mac/Linux
 # venv\Scripts\activate    # Windows
-
-# Install dependencies
-pip install -r requirements.txt
-
-cd ../..
 ```
 
-# ▶️ Running the Project
+## 4. Install dependencies
+
+Go back to the root of the project:
+
+```
+cd ../../
+```
+
+And then run the installation script from the project root:
+
+```bash
+npm run setup
+```
+
+## 5 Running the Project
 
 ```bash
 npm run dev
